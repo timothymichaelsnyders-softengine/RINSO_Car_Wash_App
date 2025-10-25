@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/home_selector"
+        android:title="@string/title_home" />
+
+    <item
+        android:id="@+id/navigation_loyalty"
+        android:icon="@drawable/loyalty_selector"
+        android:title="@string/title_loyalty" />
+
+    <item
+        android:id="@+id/navigation_bookings"
+        android:icon="@drawable/bookings_selector"
+        android:title="@string/title_bookings" />
+
+    <item
+        android:id="@+id/navigation_profile"
+        android:icon="@drawable/profile_selector"
+        android:title="@string/title_profile" />
+</menu>

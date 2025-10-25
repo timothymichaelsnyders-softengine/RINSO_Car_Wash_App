@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">RINSO</string>
+    <string name="register">REGISTER</string>
+    <string name="car_rinse">car_rinse</string>
+    <string name="r_e_g_i_s_t_e_r">R E G I S T E R</string>
+    <string name="full_name">Full Name</string>
+    <string name="password">Password</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="logo">logo</string>
+    <string name="l_o_g_i_n">L O G I N</string>
+    <string name="login">LOGIN</string>
+    <string name="title_home">Home</string>
+    <string name="title_loyalty">Loyalty</string>
+    <string name="title_bookings">Bookings</string>
+    <string name="title_profile">Profile</string>
+    <string name="don_t_have_an_account_register_now">Do not have an account? Register Now!!</string>
+    <string name="already_have_an_account_login">Already have an account? Login!!</string>
+</resources>

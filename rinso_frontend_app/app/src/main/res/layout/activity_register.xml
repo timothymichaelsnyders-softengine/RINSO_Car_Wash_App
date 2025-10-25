@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".RegisterActivity">
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="wrap_content"
+        android:layout_height="93dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="30dp"
+        android:src="@drawable/rinso_logo"
+        android:contentDescription="@string/logo"/>
+
+    <TextView
+        android:id="@+id/register_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/logo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:fontFamily="sans-serif-condensed-medium"
+        android:text="@string/r_e_g_i_s_t_e_r"
+        android:textColor="@color/black"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/car_rinse_icon"
+        android:layout_width="124dp"
+        android:layout_height="124dp"
+        android:layout_below="@id/register_title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:src="@drawable/car_rinse"
+        android:contentDescription="@string/car_rinse"/>
+
+    <TextView
+        android:id="@+id/full_name_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/car_rinse_icon"
+        android:layout_alignStart="@id/full_name_input"
+        android:layout_marginTop="30dp"
+        android:text="Full Name"
+        android:textColor="@color/black" />
+
+    <EditText
+        android:id="@+id/full_name_input"
+        android:layout_width="335dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/full_name_label"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/rounded_corner"
+        android:backgroundTint="@color/light_gray"
+        android:fontFamily="sans-serif-condensed-medium"
+        android:inputType="textPersonName"
+        android:padding="10dp"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        tools:ignore="Autofill" />
+
+    <TextView
+        android:id="@+id/phone_number_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/full_name_input"
+        android:layout_alignStart="@id/phone_number_input"
+        android:layout_marginTop="10dp"
+        android:text="Phone Number"
+        android:textColor="@color/black" />
+
+    <EditText
+        android:id="@+id/phone_number_input"
+        android:layout_width="335dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/phone_number_label"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/rounded_corner"
+        android:backgroundTint="@color/light_gray"
+        android:fontFamily="sans-serif-condensed-medium"
+        android:inputType="phone"
+        android:padding="10dp"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        tools:ignore="Autofill" />
+
+    <TextView
+        android:id="@+id/password_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/phone_number_input"
+        android:layout_alignStart="@id/password_input"
+        android:layout_marginTop="10dp"
+        android:text="Password"
+        android:textColor="@color/black" />
+
+    <EditText
+        android:id="@+id/password_input"
+        android:layout_width="335dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/password_label"
+        android:background="@drawable/rounded_corner"
+        android:backgroundTint="@color/light_gray"
+        android:fontFamily="sans-serif-condensed-medium"
+        android:hint="@string/password"
+        android:inputType="textPassword"
+        android:padding="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:textSize="20sp"
+        tools:ignore="Autofill" />
+
+    <Button
+        android:id="@+id/register_button"
+        android:layout_width="167dp"
+        android:layout_height="48dp"
+        android:layout_below="@id/password_input"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/buttons"
+        android:fontFamily="sans-serif-condensed-medium"
+        android:text="@string/register"
+        android:textColor="@color/yellow" />
+
+    <TextView
+        android:id="@+id/login_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/register_button"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:text="Already have an account?? Login!!"
+        android:textColor="@color/black"
+        android:textSize="16sp" />
+
+</RelativeLayout>

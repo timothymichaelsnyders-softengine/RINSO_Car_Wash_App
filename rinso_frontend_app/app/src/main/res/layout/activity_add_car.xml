@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My Cars"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/car_make_input"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Car Make"
+        android:inputType="text"
+        android:background="@drawable/rounded_corner"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:padding="10dp"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/car_model_input"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Car Model"
+        android:inputType="text"
+        android:background="@drawable/rounded_corner"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:padding="10dp"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/car_color_input"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Car Colour"
+        android:inputType="text"
+        android:background="@drawable/rounded_corner"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:padding="10dp"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/car_number_plate_input"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Car Number Plate"
+        android:inputType="text"
+        android:background="@drawable/rounded_corner"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:padding="10dp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/add_car_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Car"
+        android:background="@drawable/buttons"
+        android:textColor="#DE9E00"/>
+
+</LinearLayout>
