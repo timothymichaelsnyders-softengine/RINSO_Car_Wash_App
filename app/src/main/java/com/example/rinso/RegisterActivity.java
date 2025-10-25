@@ -2,6 +2,7 @@ package com.example.rinso;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Html;
@@ -117,6 +118,17 @@ public class RegisterActivity extends AppCompatActivity {
             Log.i(TAG, "handleRegister: User added successfully.");
             // Registration successful
             Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
+
+            // Before moving to the MainActivity view, send the Whatsapp:
+            boolean is_installed = Utilities.isAppInstalled(this, "com.whatsapp");
+            if( is_installed ) {
+                Intent i = new Intent(Intent.ACTION_VIEW);
+                i.setData(Uri.parse("http://api.whatsapp.com/send?phone=" + Utilities.editMobileNumber(phone) + "&text=Welcome to Rinso on Whatsapp. Your account has been successfully registered."));
+                startActivity(i);
+            } else {
+                Toast.makeText(this, "Whatsapp is not installed on this device.", Toast.LENGTH_LONG).show();
+            }
+
             Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
             // Clear the task stack and start MainActivity as the new root
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
