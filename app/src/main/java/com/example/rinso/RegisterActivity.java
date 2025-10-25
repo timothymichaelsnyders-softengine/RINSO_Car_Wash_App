@@ -45,6 +45,7 @@ public class RegisterActivity extends AppCompatActivity {
     private Statement stmt;
     private PreparedStatement pst;
     // change 1 - GIT
+    // change 2
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
