@@ -127,6 +127,7 @@ public class RegisterActivity extends AppCompatActivity {
                 startActivity(i);
             } else {
                 Toast.makeText(this, "Whatsapp is not installed on this device.", Toast.LENGTH_LONG).show();
+                return;
             }
 
             Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
