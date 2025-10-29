@@ -20,6 +20,8 @@ public class ProfileFragment extends Fragment {
     private TextView userFullName, userPhoneNumber;
     private RecyclerView myCarsRecyclerView;
 
+    private Session session;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -29,6 +31,9 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        //session variable
+        session = new Session(view.getContext());
 
         // Initialize views
         userFullName = view.findViewById(R.id.user_full_name);
@@ -50,7 +55,8 @@ public class ProfileFragment extends Fragment {
         });
 
         // User data and car list will be fetched and displayed here once backend is ready.
-        userFullName.setText("User Name");
-        userPhoneNumber.setText("Phone Number");
+        userFullName.setText(session.getUserName());
+        userPhoneNumber.setText(session.getPhoneNumber());
+
     }
 }

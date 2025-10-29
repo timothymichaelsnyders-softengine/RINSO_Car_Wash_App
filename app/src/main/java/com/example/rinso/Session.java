@@ -49,4 +49,24 @@ public class Session {
         return prefs.getString("userName", "");
     }
 
+
+    public void setPassword(String password) {
+        editor.putString("password", password);
+        editor.commit();
+    }
+
+    public String getPassword() {
+        return prefs.getString("password", "");
+    }
+
+    public void setPhoneNumber(String phone) {
+        editor.putString("phone", phone);
+        editor.commit();
+    }
+
+    public String getPhoneNumber() {
+        return prefs.getString("phone", "");
+    }
+
+
 }

@@ -109,6 +109,9 @@ public class LoginActivity extends AppCompatActivity {
             // Set session
             session.setLoggedIn(true);
 
+            session.setPhoneNumber(phone);
+            session.setPassword(password);
+
             // Login successful
             Toast.makeText(this, "Welcome!", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(LoginActivity.this, MainActivity.class);
@@ -193,6 +196,7 @@ public class LoginActivity extends AppCompatActivity {
             ResultSet rs = stmt.executeQuery(query);
             while (rs.next()) {
                 String name= rs.getString("name");
+                // String hashedPassword = rs.getString("password");
                 Log.e("~~~~~~~~~~ Variable -> name: ", name);
                 session.setUsername(name); // set userName as a session variable
                 return true;

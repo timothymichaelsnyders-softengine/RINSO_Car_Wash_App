@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // TODO : Use this method to logout from MainActivity view.
-        // logout();
+//         logout();
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(navListener);
