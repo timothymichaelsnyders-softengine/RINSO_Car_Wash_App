@@ -182,37 +182,43 @@ public class LoginActivity extends AppCompatActivity {
 
     private boolean login(String mobileNumber, String password) {
         boolean result = false;
-        StringBuilder bStr = new StringBuilder();
         String hashedPassword = Utilities.hashPassword(password);
-
         con = connectionClass.CONN();
-        Statement stmt = null;
-        String query = "SELECT * FROM users WHERE contact_number LIKE \"%"
-                + mobileNumber.substring(mobileNumber.length() - 5) + "\" " +
-                "AND password = '" + hashedPassword + "' ORDER BY id LIMIT 1";
+        PreparedStatement pst = null;
+        ResultSet rs = null;
+
+        String query = "SELECT * FROM users WHERE contact_number LIKE ? AND password = ? ORDER BY id LIMIT 1";
 
         try {
-            stmt = con.createStatement();
-            ResultSet rs = stmt.executeQuery(query);
-            while (rs.next()) {
-                String name= rs.getString("name");
-                // String hashedPassword = rs.getString("password");
+            pst = con.prepareStatement(query);
+            pst.setString(1, "%" + mobileNumber.substring(mobileNumber.length() - 5));
+            pst.setString(2, hashedPassword);
+            rs = pst.executeQuery();
+
+            if (rs.next()) {
+                String name = rs.getString("name");
                 Log.e("~~~~~~~~~~ Variable -> name: ", name);
                 session.setUsername(name); // set userName as a session variable
-                return true;
+                result = true;
             }
-        } catch (Exception e ) {
+        } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            if (stmt != null) {
+            if (rs != null) {
                 try {
-                    stmt.close();
+                    rs.close();
                 } catch (SQLException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
+                }
+            }
+            if (pst != null) {
+                try {
+                    pst.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
                 }
             }
         }
-
         return result;
     }
 }

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.content.Intent;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -52,6 +53,14 @@ public class ProfileFragment extends Fragment {
         });
         addCarButton.setOnClickListener(v -> {
             Toast.makeText(getContext(), "Add New Car screen not implemented yet.", Toast.LENGTH_SHORT).show();
+        });
+
+        Button logoutButton = view.findViewById(R.id.logout_button);
+        logoutButton.setOnClickListener(v -> {
+            session.setLoggedIn(false);
+            Intent intent = new Intent(getActivity(), LoginActivity.class);
+            startActivity(intent);
+            getActivity().finish();
         });
 
         // User data and car list will be fetched and displayed here once backend is ready.
