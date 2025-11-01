@@ -21,7 +21,7 @@ public class ConnectionClass {
     protected  static String port = "3306";
     protected static String username = "root";
     // protected static String password = "123456";
-    protected static String password = "m7$qlp455";
+    protected static String password = "M7$qlp455!";
 
     @SuppressLint("NewApi")
     public Connection CONN() {

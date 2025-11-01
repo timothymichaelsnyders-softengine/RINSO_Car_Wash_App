@@ -153,23 +153,21 @@ public class RegisterActivity extends AppCompatActivity {
         Log.i(TAG,"handleRegister: Writing to the users table in Database...");
         try {
             con = connectionClass.CONN();
-            pst = con.prepareStatement("INSERT INTO users values(?,?,?,?,?,?)");
-            pst.setInt(1, connectionClass.autoIncUserID());
-            pst.setString(2, name);
-            pst.setString(3, mobileNumber);
+            pst = con.prepareStatement("INSERT INTO users (name, contact_number, loyalty_points, total_bookings, password) values(?,?,?,?,?)");
+            pst.setString(1, name);
+            pst.setString(2, mobileNumber);
+            pst.setInt(3, 0);
             pst.setInt(4, 0);
-            pst.setInt(5, 0);
-            pst.setString(6, Utilities.hashPassword(password));
+            pst.setString(5, Utilities.hashPassword(password));
 
-            boolean result = pst.execute();
-            // check if query was successfully executed!
-            if( !result ) {
+            int rowsAffected = pst.executeUpdate();
+            if (rowsAffected > 0) {
                 System.out.println("User inserted successfully.");
                 Log.i(TAG, "User inserted successfully.");
                 return true;
             } else {
-                System.err.println("Error in syntax.");
-                Log.e(TAG, "Error in syntax.");
+                System.err.println("Error inserting user.");
+                Log.e(TAG, "Error inserting user.");
                 return false;
             }
         } catch(Exception e) {

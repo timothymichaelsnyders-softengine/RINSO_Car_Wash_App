@@ -43,6 +43,12 @@ public class ProfileFragment extends Fragment {
         Button updateProfileButton = view.findViewById(R.id.update_profile_button);
         Button addCarButton = view.findViewById(R.id.add_car_button);
 
+        if (session.getRole().equals("admin")) {
+            addCarButton.setVisibility(View.VISIBLE);
+        } else {
+            addCarButton.setVisibility(View.GONE);
+        }
+
         // Setup RecyclerView
         myCarsRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -52,7 +58,8 @@ public class ProfileFragment extends Fragment {
 
         });
         addCarButton.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Add New Car screen not implemented yet.", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(getActivity(), com.example.rinso.activities.AddCarActivity.class);
+            startActivity(intent);
         });
 
         Button logoutButton = view.findViewById(R.id.logout_button);

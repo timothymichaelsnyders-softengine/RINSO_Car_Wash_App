@@ -68,5 +68,12 @@ public class Session {
         return prefs.getString("phone", "");
     }
 
+    public void setRole(String role) {
+        editor.putString("role", role);
+        editor.commit();
+    }
 
+    public String getRole() {
+        return prefs.getString("role", "customer");
+    }
 }

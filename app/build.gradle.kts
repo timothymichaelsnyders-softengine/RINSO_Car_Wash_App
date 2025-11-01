@@ -25,6 +25,17 @@ android {
             )
         }
     }
+
+    flavorDimensions("version")
+    productFlavors {
+        create("prod") {
+            dimension = "version"
+        }
+        create("mock") {
+            dimension = "version"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
