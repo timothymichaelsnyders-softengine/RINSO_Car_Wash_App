@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.recyclerview)
     implementation(files("C:\\Tim\\RINSO car wash app\\rinso_frontendGW\\rinso_frontendGW\\jtds-1.3.1.jar"))
+    implementation(libs.cardview)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

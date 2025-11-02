@@ -196,7 +196,9 @@ public class LoginActivity extends AppCompatActivity {
             ResultSet rs = stmt.executeQuery(query);
             while (rs.next()) {
                 String name= rs.getString("name");
+                int user_id = rs.getInt("id");
                 // String hashedPassword = rs.getString("password");
+                Log.e("~~~~~~~~~~ Variable -> user_id: ", String.valueOf(user_id));
                 Log.e("~~~~~~~~~~ Variable -> name: ", name);
                 session.setUsername(name); // set userName as a session variable
                 return true;

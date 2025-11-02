@@ -68,6 +68,29 @@ public class ConnectionClass {
         return lastID;
     }
 
+    public int autoIncID(String tableName) {
+        int lastID = 1;
+        try {
+            con = CONN();
+            PreparedStatement pst = con.prepareStatement("SELECT * FROM " + tableName + " ORDER BY ID DESC LIMIT 1");
+
+            rs = pst.executeQuery();
+            StringBuilder bStr = new StringBuilder();
+
+            if (rs.next()) {
+                while (rs.next()) {
+                    bStr.append(rs.getInt("id"));
+                }
+                lastID = Integer.parseInt(bStr.toString()) + 1;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Log.e(TAG, "handleRegister: Error inserting into users table.");
+        }
+        return lastID;
+    }
+
     public boolean getUser(PreparedStatement p) {
         boolean result = false;
         try {
