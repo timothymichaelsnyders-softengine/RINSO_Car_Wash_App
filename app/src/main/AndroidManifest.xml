@@ -15,6 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RINSO">
         <activity
+            android:name=".BookingQrScaning"
+            android:exported="false" />
+        <activity
             android:name=".ServiceBookingActivity"
             android:exported="false" />
         <activity
