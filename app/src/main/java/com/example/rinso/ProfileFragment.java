@@ -94,6 +94,7 @@ public class ProfileFragment extends Fragment {
                 Toast.makeText(getContext(), "Profile updated successfully.", Toast.LENGTH_SHORT).show();
                 session.setUsername(userFullName.getText().toString());
                 session.setPhoneNumber(userPhoneNumber.getText().toString());
+                // Just a comment to test git
             } else {
                 Toast.makeText(getContext(), "Oops, something went wrong. Please try again later.", Toast.LENGTH_SHORT).show();
             }
