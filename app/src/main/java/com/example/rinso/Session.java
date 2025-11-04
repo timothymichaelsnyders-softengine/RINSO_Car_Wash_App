@@ -68,5 +68,14 @@ public class Session {
         return prefs.getString("phone", "");
     }
 
+    public void setUserId(int id) {
+        editor.putInt("id", id);
+        editor.commit();
+    }
+
+    public int getUserId() {
+        return prefs.getInt("id", 0);
+    }
+
 
 }

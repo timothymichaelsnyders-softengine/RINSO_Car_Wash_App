@@ -23,6 +23,12 @@ public class ConnectionClass {
     // protected static String password = "123456";
     protected static String password = "m7$qlp455";
 
+    /*
+    Neon.tech Credentianls
+    ----------------------
+    psql 'postgresql://neondb_owner:npg_wQpPIuv1yDO9@ep-weathered-brook-ab7em3r9-pooler.eu-west-2.aws.neon.tech/rinso?sslmode=require&channel_binding=require'
+     */
+
     @SuppressLint("NewApi")
     public Connection CONN() {
         Connection conn = null;
@@ -64,6 +70,29 @@ public class ConnectionClass {
         } catch(Exception e) {
             e.printStackTrace();
             Log.e(TAG, "handleRegister: Error inserting into users table.");
+        }
+        return lastID;
+    }
+
+    public int autoIncID(String tableName) {
+        int lastID = 0;
+        try {
+            con = CONN();
+            PreparedStatement pst = con.prepareStatement("SELECT * FROM " + tableName + " ORDER BY ID DESC LIMIT 1");
+
+            rs = pst.executeQuery();
+            StringBuilder bStr = new StringBuilder();
+
+            if(rs.next()) {
+                while(rs.next()) {
+                    bStr.append(rs.getInt("id"));
+                }
+                lastID = Integer.parseInt(bStr.toString()) + 1;
+            }
+
+        } catch(Exception e) {
+            e.printStackTrace();
+            Log.e(TAG, "handleRegister: Error inserting into bookings table.");
         }
         return lastID;
     }
