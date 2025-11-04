@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -69,7 +70,7 @@ public class LoginActivity extends AppCompatActivity {
             public void updateDrawState(@NonNull TextPaint ds) {
                 super.updateDrawState(ds);
                 ds.setUnderlineText(false); // No underline
-                ds.setColor(getResources().getColor(R.color.yellow)); // Set color to yellow
+                ds.setColor(ContextCompat.getColor(LoginActivity.this, R.color.yellow)); // Set color to yellow
             }
         };
 

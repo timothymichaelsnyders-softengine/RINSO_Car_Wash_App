@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.recyclerview)
     implementation(files("libs/jtds-1.3.1.jar"))
+    implementation(libs.core.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

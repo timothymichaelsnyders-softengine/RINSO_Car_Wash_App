@@ -33,7 +33,6 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         Booking booking = bookingList.get(position);
         holder.serviceName.setText(booking.getServiceName());
         holder.status.setText(booking.getStatus());
-        holder.date.setText(booking.getDate());
     }
 
     @Override
@@ -50,7 +49,6 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
             super(view);
             serviceName = view.findViewById(R.id.booking_service_name);
             status = view.findViewById(R.id.booking_status);
-            date = view.findViewById(R.id.booking_date);
         }
     }
 }

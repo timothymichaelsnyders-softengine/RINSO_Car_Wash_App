@@ -15,8 +15,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/yellow_border_background"
-        android:paddingTop="24dp"
-        android:paddingBottom="24dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="48dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
 
@@ -28,6 +28,7 @@
             android:textColor="@color/yellow"
             android:textSize="20sp"
             android:textStyle="bold"
+            android:gravity="center_vertical|end"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

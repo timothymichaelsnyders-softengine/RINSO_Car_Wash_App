@@ -40,7 +40,7 @@ public class HomeFragment extends Fragment {
         if( session.getUserName().isBlank() ) {
             greetingText.setText("Welcome back!");
         } else {
-        String x = "Hey " + session.getUserName();
+        String x = "Hey, " + session.getUserName();
         Log.d(">>> Session UserName: ", session.getUserName());
             greetingText.setText(x);
         }
