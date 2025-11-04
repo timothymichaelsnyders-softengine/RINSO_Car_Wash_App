@@ -1,6 +1,7 @@
 package com.example.rinso;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -15,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.rinso.interfaces.BookingRecyclerViewInterface;
 import com.example.rinso.model.Booking;
 import com.example.rinso.model.Service;
 
@@ -27,7 +29,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // TODO: Connect this fragment to the backend to fetch and display active and previous bookings.
-public class BookingsFragment extends Fragment {
+public class BookingsFragment extends Fragment implements BookingRecyclerViewInterface {
 
     private RecyclerView activeBookingsRecyclerView;
     private RecyclerView previousBookingsRecyclerView;
@@ -68,15 +70,18 @@ public class BookingsFragment extends Fragment {
         });
 
         // Data will be fetched and adapters will be set here once backend is ready.
-        BookingAdapter activeBookingsAdapter = new BookingAdapter(getActiveBookings());
+        BookingAdapter activeBookingsAdapter = new BookingAdapter(getActiveBookings(), this);
         activeBookingsRecyclerView.setAdapter(activeBookingsAdapter);
+
+        BookingAdapter previousBookingsAdapter = new BookingAdapter(getPreviousBookings(), this);
+        previousBookingsRecyclerView.setAdapter(previousBookingsAdapter);
     }
 
-    private ArrayList<Booking> getActiveBookings() {
+    private ArrayList<Booking> getPreviousBookings() {
         con = connectionClass.CONN();
         Statement stmt = null;
         ArrayList<Booking> activeBookings = new ArrayList<>();
-        String query = "SELECT * FROM bookings WHERE status = 'ORDERED' AND client_name = '" + session.getUserName() + "'";
+        String query = "SELECT * FROM bookings WHERE status = 'CANCELLED' AND client_name = '" + session.getUserName() + "'";
 
         try {
             stmt = con.createStatement();
@@ -87,9 +92,47 @@ public class BookingsFragment extends Fragment {
                 String date = rs.getString("date");
                 String status = rs.getString("status");
 
-                Booking b = new Booking(name, status, date);
+                Booking b = new Booking(id, name, status, date);
                 activeBookings.add(b);
                 // String hashedPassword = rs.getString("password");
+                Log.e("~~~~~~~~~~ Variable -> BOOKING ID: ", String.valueOf(id));
+                Log.e("~~~~~~~~~~ Variable -> name: ", name);
+                Log.e("~~~~~~~~~~ Variable -> Booking date: ", date);
+                Log.e("~~~~~~~~~~ Variable -> status: ", status);
+            }
+        } catch (Exception e ) {
+            e.printStackTrace();
+        } finally {
+            if (stmt != null) {
+                try {
+                    stmt.close();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        return activeBookings;
+    }
+
+    private ArrayList<Booking> getActiveBookings() {
+        con = connectionClass.CONN();
+        Statement stmt = null;
+        ArrayList<Booking> activeBookings = new ArrayList<>();
+        String query = "SELECT * FROM bookings WHERE status = 'ACTIVE' AND client_name = '" + session.getUserName() + "'";
+
+        try {
+            stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery(query);
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                String name= rs.getString("service_name");
+                String date = rs.getString("date");
+                String status = rs.getString("status");
+
+                Booking b = new Booking(id, name, status, date);
+                activeBookings.add(b);
+                // String hashedPassword = rs.getString("password");
+                Log.e("~~~~~~~~~~ Variable -> BOOKING ID: ", String.valueOf(id));
                 Log.e("~~~~~~~~~~ Variable -> name: ", name);
                 Log.e("~~~~~~~~~~ Variable -> Booking date: ", date);
                 Log.e("~~~~~~~~~~ Variable -> status: ", status);
@@ -127,5 +170,17 @@ public class BookingsFragment extends Fragment {
             }
 
         });
+    }
+
+    @Override
+    public void onItemClick(int position) {
+        Intent intent = new Intent(getActivity(), BookingQrScaning.class);
+
+        intent.putExtra("id", getActiveBookings().get(position).getId()); // this will be used to change the status of the booking when the QR code is scanned by ADMIN
+        intent.putExtra("service_name", getActiveBookings().get(position).getServiceName());
+        intent.putExtra("date", getActiveBookings().get(position).getDate());
+        intent.putExtra("status", getActiveBookings().get(position).getStatus());
+
+        startActivity(intent);
     }
 }
