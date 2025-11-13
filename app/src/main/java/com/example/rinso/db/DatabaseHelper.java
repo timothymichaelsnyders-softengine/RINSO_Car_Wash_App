@@ -17,6 +17,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "Rinso.db";
+    public static final int DATABASE_VERSION = 2;
     public static final String USERS_TABLE_NAME = "users";
     public static final String CARS_TABLE_NAME = "cars";
     public static final String COL_1 = "ID";
@@ -135,6 +136,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<Car> getCars(String userPhone) {
         List<Car> carList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
+        if (db == null) {
+            return carList; // Return empty list if db is not available
+        }
         Cursor cursor = db.query(CARS_TABLE_NAME, new String[]{CARS_COL_3, CARS_COL_4, CARS_COL_5, CARS_COL_6}, CARS_COL_2 + " = ?",
                 new String[]{userPhone}, null, null, null);
 

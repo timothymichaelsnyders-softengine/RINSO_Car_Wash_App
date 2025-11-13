@@ -66,8 +66,21 @@ public class ProfileFragment extends Fragment {
 
         });
         addCarButton.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), com.example.rinso.activities.AddCarActivity.class);
-            startActivityForResult(intent, 1);
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new com.example.rinso.fragments.AddCarFragment())
+                    .addToBackStack(null)
+                    .commit();
+        });
+
+        getParentFragmentManager().setFragmentResultListener("addCarRequest", this, (requestKey, bundle) -> {
+            Car newCar = (Car) bundle.getSerializable("new_car");
+            if (newCar != null) {
+                android.util.Log.d("ProfileFragment", "New car received: " + newCar.getMake() + " " + newCar.getModel());
+                carList.add(newCar);
+                carAdapter.notifyDataSetChanged();
+            } else {
+                android.util.Log.d("ProfileFragment", "New car is null");
+            }
         });
 
         Button logoutButton = view.findViewById(R.id.logout_button);
@@ -84,23 +97,5 @@ public class ProfileFragment extends Fragment {
 
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 1 && resultCode == -1 && data != null) {
-            try {
-                Car newCar = (Car) data.getSerializableExtra("new_car");
-                if (newCar != null) {
-                    android.util.Log.d("ProfileFragment", "New car received: " + newCar.getMake() + " " + newCar.getModel());
-                    carList.add(newCar);
-                    carAdapter.notifyDataSetChanged();
-                } else {
-                    android.util.Log.d("ProfileFragment", "New car is null");
-                }
-            } catch (Exception e) {
-                android.util.Log.e("ProfileFragment", "Error adding new car", e);
-                Toast.makeText(getContext(), "Error adding car", Toast.LENGTH_SHORT).show();
-            }
-        }
-    }
+
 }

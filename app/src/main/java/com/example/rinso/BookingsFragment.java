@@ -24,6 +24,10 @@ import com.example.rinso.models.Booking;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.example.rinso.activities.NewBookingActivity;
 
@@ -50,6 +54,9 @@ public class BookingsFragment extends androidx.fragment.app.Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        if (getContext() == null) {
+            return;
+        }
         bookingRepository = RepositoryProvider.getBookingRepository();
         carRepository = RepositoryProvider.getCarRepository(getContext());
         session = new Session(getContext());
@@ -77,15 +84,22 @@ public class BookingsFragment extends androidx.fragment.app.Fragment {
 
         loadActiveBookings();
         loadPreviousBookings();
-        new LoadCarsTask().execute(); // Load cars initially
+        if (session.loggedin()) {
+            loadCars(); // Load cars initially
+        }
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        if (getContext() == null) {
+            return;
+        }
         loadActiveBookings(); // Refresh bookings when fragment resumes
         loadPreviousBookings();
-        new LoadCarsTask().execute(); // Refresh car list
+        if (session.loggedin()) {
+            loadCars(); // Refresh car list
+        }
     }
 
     private void loadActiveBookings() {
@@ -111,18 +125,26 @@ public class BookingsFragment extends androidx.fragment.app.Fragment {
         }
     }
 
-    private class LoadCarsTask extends android.os.AsyncTask<Void, Void, List<Car>> {
+    private void loadCars() {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
 
-        @Override
-        protected List<Car> doInBackground(Void... voids) {
-            return carRepository.getCars(session.getPhoneNumber());
-        }
+        executor.execute(() -> {
+            // Background work
+            if (carRepository == null || session == null) {
+                return;
+            }
+            String phoneNumber = session.getPhoneNumber();
+            if (phoneNumber == null || phoneNumber.isEmpty()) {
+                return;
+            }
+            List<Car> cars = carRepository.getCars(phoneNumber);
 
-        @Override
-        protected void onPostExecute(List<Car> cars) {
-            super.onPostExecute(cars);
-            carList = cars;
-            // You might want to do something with the carList here, e.g., update a UI element
-        }
+            handler.post(() -> {
+                // UI thread work
+                carList = cars;
+                // You might want to do something with the carList here, e.g., update a UI element
+            });
+        });
     }
 }
