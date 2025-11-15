@@ -46,4 +46,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     implementation("mysql:mysql-connector-java:5.1.49")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.github.PayHereDevs:payhere-android-sdk:v3.0.17")
 }

@@ -102,8 +102,7 @@ public class BookingQrScaning extends AppCompatActivity {
     private boolean updateBookingStatus(int bookingID) {
         try {
             con = connectionClass.CONN();
-            pst = con.prepareStatement("UPDATE bookings SET status != ? WHERE id = " + bookingID);
-            pst.setString(1, "ACTIVE");
+            pst = con.prepareStatement("UPDATE bookings SET status = \"CANCELLED\" WHERE id = " + bookingID);
 
             int rowAffected = pst.executeUpdate();
             // check if query was successfully executed!

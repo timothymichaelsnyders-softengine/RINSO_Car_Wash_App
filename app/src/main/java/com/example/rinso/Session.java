@@ -77,5 +77,14 @@ public class Session {
         return prefs.getInt("id", 0);
     }
 
+    public void setAdminStatus(int adminStatus) {
+        editor.putInt("adminStatus", adminStatus);
+        editor.commit();
+    }
+
+    public int getAdminStatus() {
+        return prefs.getInt("adminStatus", 0);
+    }
+
 
 }

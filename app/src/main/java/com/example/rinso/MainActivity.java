@@ -23,7 +23,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        session = new Session(this);
+
+        if(session.getAdminStatus() == 0) {
+            setContentView(R.layout.activity_main);
+        } else {
+            Intent intent = new Intent(MainActivity.this, AdminActivity.class);
+            startActivity(intent);
+            finish(); // Finish LoginActivity so user can't go back
+        }
 
         ConnectivityManager connectivityManager = (ConnectivityManager)getSystemService(this.CONNECTIVITY_SERVICE);
 
@@ -35,15 +43,15 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        session = new Session(this);
         if( !session.loggedin() ) {
             logout();
         }
 
         // TODO : Use this method to logout from MainActivity view.
-//         logout();
+        // logout();
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        //BottomNavigationView bottomNav = findViewById(R.id.admin_bottom_navigation);
         bottomNav.setOnItemSelectedListener(navListener);
 
         // Load the default fragment

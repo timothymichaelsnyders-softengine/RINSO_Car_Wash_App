@@ -2,6 +2,7 @@ package com.example.rinso;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -62,8 +63,13 @@ public class ServiceBookingActivity extends AppCompatActivity {
         btnBookService.setOnClickListener(v -> {
             boolean booked = bookService(session.getUserId(), getIntent().getIntExtra("id", 0), getIntent());
             if( booked ) {
+                // testing sending whatsapp message with confirmation of booking!
+//                String p = Utilities.editMobileNumber(session.getPhoneNumber());
                 //Toast.makeText(this, "User ID: " + session.getUserId() + "\nService ID: " + getIntent().getIntExtra("id", 0), Toast.LENGTH_SHORT).show();
                 Toast.makeText(this, "Booking successful. Check Bookings tab.", Toast.LENGTH_SHORT).show();
+//                Intent i = new Intent(Intent.ACTION_VIEW);
+//                i.setData(Uri.parse("http://api.whatsapp.com/send?phone=" + p + "&text=Welcome to Rinso on Whatsapp. Your account has been successfully registered."));
+//                startActivity(i);
             } else {
                 Toast.makeText(this, "Oops something went wrong. Please try booking again later.", Toast.LENGTH_LONG).show();
             }
