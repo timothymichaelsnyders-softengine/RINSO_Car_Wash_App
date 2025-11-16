@@ -32,8 +32,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
     @Override
     public void onBindViewHolder(@NonNull BookingViewHolder holder, int position) {
         Booking booking = bookingList.get(position);
-        holder.bookingService.setText(booking.getService());
-        holder.bookingStatus.setText(booking.getStatus());
+        holder.bookingService.setText(booking.getServiceName());
     }
 
     @Override

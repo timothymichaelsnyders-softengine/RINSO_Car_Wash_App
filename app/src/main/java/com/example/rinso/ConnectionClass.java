@@ -24,9 +24,9 @@ public class ConnectionClass {
     protected static String password = "m7$qlp455";
 
     /*
-        Neon.tech Credentianls
-        ----------------------
-        jdbc:postgresql://ep-weathered-brook-ab7em3r9-pooler.eu-west-2.aws.neon.tech/rinso?user=neondb_owner&password=npg_wQpPIuv1yDO9&sslmode=require&channelBinding=require
+    Neon.tech Credentianls
+    ----------------------
+    psql 'postgresql://neondb_owner:npg_wQpPIuv1yDO9@ep-weathered-brook-ab7em3r9-pooler.eu-west-2.aws.neon.tech/rinso?sslmode=require&channel_binding=require'
      */
 
     @SuppressLint("NewApi")

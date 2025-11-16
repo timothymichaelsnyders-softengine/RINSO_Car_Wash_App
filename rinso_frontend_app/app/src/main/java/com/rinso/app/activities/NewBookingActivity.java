@@ -1,17 +1,16 @@
-package com.example.rinso.activities;
+package com.rinso.app.activities;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.rinso.R;
 
+import com.rinso.app.R;
 
-
-public class AddCarActivity extends AppCompatActivity {
+public class NewBookingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_car);
+        setContentView(R.layout.activity_new_booking);
     }
 }

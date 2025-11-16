@@ -40,11 +40,9 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.recyclerview)
     implementation(files("C:\\Tim\\RINSO car wash app\\rinso_frontendGW\\rinso_frontendGW\\jtds-1.3.1.jar"))
-    implementation(libs.cardview)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     implementation("mysql:mysql-connector-java:5.1.49")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
-    implementation("com.github.PayHereDevs:payhere-android-sdk:v3.0.17")
 }
